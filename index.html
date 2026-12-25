@@ -334,10 +334,31 @@ header>.group:last-child{position:static;justify-self:end}
 .coolWave i{position:absolute;width:100%;aspect-ratio:1;border-radius:50%;will-change:transform,opacity;
  background:radial-gradient(circle closest-side,#5b51de45 0%,#5b51de55 38%,#6049fa88 62%,#9880ff77 71%,#6546ff44 81%,#5b51de00 100%)}
 .coolWave:after{content:"";position:absolute;inset:0;box-shadow:inset 0 -32px 88px #5b51de70}
+#tools{width:calc(3 * var(--control));display:grid;gap:9px;justify-self:end}
+#share{width:100%;height:42px;background:#1678ff;border-radius:14px;color:white;font-size:15px;font-weight:550}
+#share:hover{background:#3188ff}
+#share:disabled{background:#ffffff12;color:#d8deeb;cursor:default}
+#syncState{font-size:13px;text-align:center;color:#c8d2df}
+#syncState:empty,#sharedTitle:empty{display:none}
+#sharedTitle{font-size:17px;overflow-wrap:anywhere;padding:12px}
+.cloudInput{display:block;width:100%;height:46px;background:#282a30;color:white;font:inherit;padding:0 12px;margin:8px 0;border:0;border-radius:12px}
+dialog button.primary{background:#1678ff}
+#people{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#people i{position:absolute;width:18px;height:22px;background:currentColor;clip-path:polygon(0 0,100% 60%,48% 65%,23% 100%)}
+.shared #projects>:not(#sharedTitle){display:none}
+.viewer #undo,.viewer #trash,.viewer nav>label,.viewer nav>.group:not(#layers){visibility:hidden}
+.viewer .stage,.viewer #tracks{cursor:default}
+@media(max-width:700px){
+ #tools{position:absolute;right:0;top:9px;gap:6px}
+ #share{height:38px;font-size:13px}
+ #mobileName{width:100%}
+ #syncState{position:absolute;right:0;top:100%;font-size:10px}
+ #sharedTitle{font-size:14px;padding:6px}
+}
 </style>
 <main>
 <header>
-<aside id="projects">
+<aside id="projects"><div id="sharedTitle"></div>
 <div id="projectsBar"><span id="projectsTitle">Проекты</span><button id="listButton">Проекты</button><button id="addProject" aria-label="Новый проект" title="Новый проект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></button></div>
 <button id="mobileName"></button>
 <div id="savedList" aria-label="Сохранённые проекты"></div>
@@ -385,8 +406,8 @@ header>.group:last-child{position:static;justify-self:end}
 <path d="M1478.9 79.496V14.4395H1483.08V44.9274H1488.23L1501.79 14.4395H1506.09L1491.89 45.9868L1508.44 79.496H1504.22L1488.23 47.5171H1483.08V79.496H1478.9Z" fill="white"/>
 <path d="M1512.46 79.496V14.4395H1516.19V69.8827L1537.41 14.4395H1540.85V79.496H1537.11V24.0528L1515.97 79.496H1512.46Z" fill="white"/>
 </g><g id="badge" fill="none"><path d="M824.747 336.571V352.462H822.44V338.878H821.451V336.571H824.747ZM833.214 352.815C829.801 352.815 827.588 350.555 827.588 347.094C827.588 344.481 828.459 342.457 830.789 339.749L833.567 336.454H836.439L830.601 343.281L830.672 343.328C831.59 342.339 832.555 341.892 833.779 341.892C836.745 341.892 838.794 344.105 838.794 347.306C838.794 350.555 836.51 352.815 833.214 352.815ZM833.191 350.649C835.145 350.649 836.392 349.331 836.392 347.306C836.392 345.282 835.145 343.987 833.167 343.987C831.213 343.987 829.965 345.305 829.965 347.33C829.965 349.355 831.213 350.649 833.191 350.649ZM846.924 339.726V344.905H852.08V345.988H846.924V351.167H845.747V345.988H840.591V344.905H845.747V339.726H846.924Z" fill="white"/><circle cx="835.411" cy="344.233" r="19.8097" stroke-width="1.04631" stroke="white"/></g></svg></div>
-<div class="group"><button id="download" title="Скачать MP4"><svg viewBox="96 72 36 36" aria-hidden="true"><path d="M108.733 75.544C100.779 76.2631 98.911 79.6171 98.911 90.0939C98.911 101.553 100.548 104.827 113.644 104.827C126.74 104.827 128.377 101.553 128.377 90.0939C128.377 79.4534 126.51 76.2631 118.555 75.544C115.281 75.248 115.281 74.8696 115.281 78.6348V91.7309L119.21 88.7843C119.933 88.2418 120.959 88.3884 121.502 89.1117C122.044 89.835 121.898 90.861 121.174 91.4035L114.626 96.3145C114.044 96.7511 113.244 96.7511 112.662 96.3145L106.114 91.4035C105.391 90.861 105.244 89.835 105.786 89.1117C106.329 88.3884 107.355 88.2418 108.078 88.7843L112.007 91.7309V78.6348C112.007 74.8696 112.007 75.2481 108.733 75.544Z" fill="currentColor" fill-opacity="0.9"/></svg></button><button id="undo" title="Отменить действие (⌘Z)"><svg viewBox="1019 72 36 36" aria-hidden="true"><path d="M1034.71 81.1896C1035.67 80.2307 1035.67 78.6759 1034.71 77.717C1033.75 76.7581 1032.2 76.7581 1031.24 77.717L1026.33 82.628C1025.37 83.587 1025.37 85.1417 1026.33 86.1007L1031.24 91.0117C1032.2 91.9706 1033.75 91.9706 1034.71 91.0117C1035.67 90.0527 1035.67 88.498 1034.71 87.5391L1033.99 86.8199H1037.07C1040.79 86.8199 1043.61 87.718 1043.61 91.7309C1043.61 95.7438 1040.79 96.6419 1037.07 96.6419H1029.7C1028.34 96.6419 1027.24 97.7413 1027.24 99.0974C1027.24 100.454 1028.34 101.553 1029.7 101.553H1037.07C1041.52 101.553 1044.62 100.44 1046.5 98.2399C1048.33 96.103 1048.52 93.4844 1048.52 91.7309C1048.52 89.9773 1048.33 87.3587 1046.5 85.2218C1044.62 83.0218 1041.52 81.9088 1037.07 81.9088H1033.99L1034.71 81.1896Z" fill="currentColor" fill-opacity="0.9"/></svg></button><button id="trash" title="Очистить текущий проект · Shift + клик — сбросить всё"><svg viewBox="1074 72 36 36" aria-hidden="true"><path d="M1085.95 80.9963L1086.49 79.3742C1087.16 77.3688 1089.04 76.0161 1091.15 76.0161H1092.98C1095.09 76.0161 1096.97 77.3688 1097.64 79.3742L1098.18 80.9963C1102.63 81.1719 1105.16 81.7939 1105.16 83.9965C1105.16 85.8382 1104.34 85.8382 1102.71 85.8382H1081.42C1079.79 85.8382 1078.97 85.8382 1078.97 83.9965C1078.97 81.7939 1081.5 81.1719 1085.95 80.9963ZM1089.6 80.4095L1089.42 80.9316C1090.26 80.9272 1091.14 80.9272 1092.07 80.9272C1092.99 80.9272 1093.87 80.9272 1094.71 80.9316L1094.53 80.4095C1094.31 79.741 1093.68 79.2901 1092.98 79.2901H1091.15C1090.45 79.2901 1089.82 79.741 1089.6 80.4095Z" fill="#F53C14"/><path d="M1080.61 89.1122C1080.61 87.9336 1081.42 87.4752 1082.24 87.4752H1101.89C1102.71 87.4752 1103.52 87.9356 1103.52 89.1122C1103.52 103.027 1103.52 105.482 1092.07 105.482C1080.61 105.482 1080.61 103.027 1080.61 89.1122ZM1088.79 92.3862C1087.89 92.3862 1087.15 93.1191 1087.15 94.0232V97.2972C1087.15 98.2013 1087.89 98.9343 1088.79 98.9343C1089.7 98.9343 1090.43 98.2013 1090.43 97.2972V94.0232C1090.43 93.1191 1089.7 92.3862 1088.79 92.3862ZM1096.98 94.0232C1096.98 93.1191 1096.24 92.3862 1095.34 92.3862C1094.44 92.3862 1093.7 93.1191 1093.7 94.0232V97.2972C1093.7 98.2013 1094.44 98.9343 1095.34 98.9343C1096.24 98.9343 1096.98 98.2013 1096.98 97.2972V94.0232Z" fill="#F53C14"/></svg></button></div>
-</header>
+<div id="tools"><div class="group"><button id="download" title="Скачать MP4"><svg viewBox="96 72 36 36" aria-hidden="true"><path d="M108.733 75.544C100.779 76.2631 98.911 79.6171 98.911 90.0939C98.911 101.553 100.548 104.827 113.644 104.827C126.74 104.827 128.377 101.553 128.377 90.0939C128.377 79.4534 126.51 76.2631 118.555 75.544C115.281 75.248 115.281 74.8696 115.281 78.6348V91.7309L119.21 88.7843C119.933 88.2418 120.959 88.3884 121.502 89.1117C122.044 89.835 121.898 90.861 121.174 91.4035L114.626 96.3145C114.044 96.7511 113.244 96.7511 112.662 96.3145L106.114 91.4035C105.391 90.861 105.244 89.835 105.786 89.1117C106.329 88.3884 107.355 88.2418 108.078 88.7843L112.007 91.7309V78.6348C112.007 74.8696 112.007 75.2481 108.733 75.544Z" fill="currentColor" fill-opacity="0.9"/></svg></button><button id="undo" title="Отменить действие (⌘Z)"><svg viewBox="1019 72 36 36" aria-hidden="true"><path d="M1034.71 81.1896C1035.67 80.2307 1035.67 78.6759 1034.71 77.717C1033.75 76.7581 1032.2 76.7581 1031.24 77.717L1026.33 82.628C1025.37 83.587 1025.37 85.1417 1026.33 86.1007L1031.24 91.0117C1032.2 91.9706 1033.75 91.9706 1034.71 91.0117C1035.67 90.0527 1035.67 88.498 1034.71 87.5391L1033.99 86.8199H1037.07C1040.79 86.8199 1043.61 87.718 1043.61 91.7309C1043.61 95.7438 1040.79 96.6419 1037.07 96.6419H1029.7C1028.34 96.6419 1027.24 97.7413 1027.24 99.0974C1027.24 100.454 1028.34 101.553 1029.7 101.553H1037.07C1041.52 101.553 1044.62 100.44 1046.5 98.2399C1048.33 96.103 1048.52 93.4844 1048.52 91.7309C1048.52 89.9773 1048.33 87.3587 1046.5 85.2218C1044.62 83.0218 1041.52 81.9088 1037.07 81.9088H1033.99L1034.71 81.1896Z" fill="currentColor" fill-opacity="0.9"/></svg></button><button id="trash" title="Очистить текущий проект · Shift + клик — сбросить всё"><svg viewBox="1074 72 36 36" aria-hidden="true"><path d="M1085.95 80.9963L1086.49 79.3742C1087.16 77.3688 1089.04 76.0161 1091.15 76.0161H1092.98C1095.09 76.0161 1096.97 77.3688 1097.64 79.3742L1098.18 80.9963C1102.63 81.1719 1105.16 81.7939 1105.16 83.9965C1105.16 85.8382 1104.34 85.8382 1102.71 85.8382H1081.42C1079.79 85.8382 1078.97 85.8382 1078.97 83.9965C1078.97 81.7939 1081.5 81.1719 1085.95 80.9963ZM1089.6 80.4095L1089.42 80.9316C1090.26 80.9272 1091.14 80.9272 1092.07 80.9272C1092.99 80.9272 1093.87 80.9272 1094.71 80.9316L1094.53 80.4095C1094.31 79.741 1093.68 79.2901 1092.98 79.2901H1091.15C1090.45 79.2901 1089.82 79.741 1089.6 80.4095Z" fill="#F53C14"/><path d="M1080.61 89.1122C1080.61 87.9336 1081.42 87.4752 1082.24 87.4752H1101.89C1102.71 87.4752 1103.52 87.9356 1103.52 89.1122C1103.52 103.027 1103.52 105.482 1092.07 105.482C1080.61 105.482 1080.61 103.027 1080.61 89.1122ZM1088.79 92.3862C1087.89 92.3862 1087.15 93.1191 1087.15 94.0232V97.2972C1087.15 98.2013 1087.89 98.9343 1088.79 98.9343C1089.7 98.9343 1090.43 98.2013 1090.43 97.2972V94.0232C1090.43 93.1191 1089.7 92.3862 1088.79 92.3862ZM1096.98 94.0232C1096.98 93.1191 1096.24 92.3862 1095.34 92.3862C1094.44 92.3862 1093.7 93.1191 1093.7 94.0232V97.2972C1093.7 98.2013 1094.44 98.9343 1095.34 98.9343C1096.24 98.9343 1096.98 98.2013 1096.98 97.2972V94.0232Z" fill="#F53C14"/></svg></button></div>
+<button id="share">Поделиться</button><div id="syncState"></div></div></header>
 <nav>
 <div class="group"><button class="on" id="cursor" title="Редактировать текст (V)"><svg viewBox="97 462 36 36" aria-hidden="true"><path d="M117.504 483.49C115.949 485.045 115.949 492.55 114.393 494.104C112.838 495.658 109.88 490.2 106.728 483.49C103.423 476.458 101.504 469.307 102.409 468.402C103.313 467.498 110.468 469.418 117.504 472.721C124.216 475.873 129.665 478.827 128.11 480.382C126.555 481.936 119.059 481.936 117.504 483.49Z" fill="currentColor"/></svg></button><button id="cut" title="Разрезать футаж (C)"><svg viewBox="150 462 36 36" aria-hidden="true"><path d="M166.978 486.182C163.925 486.182 162.058 488.047 162.058 491.095C162.058 494.143 163.926 496.008 166.978 496.008C170.031 496.008 171.898 494.143 171.898 491.095C171.898 488.379 170.011 485.815 168.893 483.48C168.621 482.913 168.684 482.71 168.883 482.109C169.298 480.86 169.707 479.611 170.116 478.365C170.296 477.764 170.392 477.159 170.258 476.357C170.132 475.79 170.013 475.246 169.9 474.724C168.536 468.457 167.867 465.379 162.878 464.929C162.05 464.854 162.064 464.914 162.245 465.645L162.261 465.712C163.068 468.99 164.176 473.789 165.116 477.918C161.079 476.979 156.183 475.808 153.039 474.948L152.95 474.923C152.224 474.724 152.194 474.715 152.351 475.538C153.334 480.665 156.57 481.341 161.17 482.109L165.348 482.807C166.105 482.933 166.245 482.907 166.413 483.655C166.762 485.21 166.978 486.182 166.978 486.182ZM166.978 492.733C166.072 492.733 165.338 491.999 165.338 491.095C165.338 490.191 166.072 489.457 166.978 489.457C167.884 489.457 168.618 490.191 168.618 491.095C168.618 491.999 167.884 492.733 166.978 492.733Z" fill="currentColor" fill-opacity="0.9"/><path d="M171.341 479.89C171.341 479.89 171.091 480.652 170.931 481.14C170.662 481.957 170.673 481.905 171.458 482.215C173.632 483.072 176.066 484.545 178.457 484.545C181.51 484.545 183.377 482.68 183.377 479.632C183.377 476.584 181.51 474.719 178.457 474.719C175.721 474.719 173.938 476.217 173.597 478.723C172.853 479.097 172.406 479.282 171.907 479.317C171.456 479.349 171.487 479.445 171.341 479.89ZM178.457 481.269C177.552 481.269 176.818 480.536 176.818 479.632C176.818 478.727 177.552 477.994 178.457 477.994C179.363 477.994 180.097 478.727 180.097 479.632C180.097 480.536 179.363 481.269 178.457 481.269Z" fill="currentColor" fill-opacity="0.9"/></svg></button><button id="join" title="Скрепка · Объединить футажи (J)"><svg viewBox="202 462 36 36" aria-hidden="true"><path d="M223.74 470.096C222.298 470.23 220.897 470.978 219.886 471.987C218.874 472.997 217.235 472.997 216.224 471.987C215.212 470.978 215.212 469.341 216.224 468.331C217.941 466.617 220.423 465.211 223.262 464.948C226.2 464.677 229.29 465.656 231.97 468.332C234.664 471.022 235.613 474.133 235.329 477.063C235.055 479.89 233.656 482.367 231.97 484.051C230.958 485.06 229.319 485.06 228.308 484.051C227.296 483.041 227.296 481.404 228.308 480.395C229.273 479.431 230.032 478.03 230.174 476.565C230.306 475.202 229.928 473.605 228.308 471.987C226.672 470.355 225.084 469.972 223.74 470.096ZM225.065 475.225C226.076 476.234 226.076 477.871 225.065 478.881L219.886 484.051C218.874 485.06 217.235 485.06 216.224 484.051C215.212 483.041 215.212 481.404 216.224 480.395L221.403 475.225C222.414 474.215 224.053 474.215 225.065 475.225ZM212.981 475.225C213.992 476.234 213.992 477.871 212.981 478.881C212.015 479.845 211.256 481.246 211.114 482.711C210.982 484.074 211.36 485.67 212.981 487.288C214.616 488.921 216.204 489.303 217.548 489.179C218.99 489.046 220.392 488.297 221.403 487.288C222.414 486.279 224.053 486.279 225.065 487.288C226.076 488.298 226.076 489.935 225.065 490.944C223.347 492.658 220.865 494.064 218.026 494.327C215.088 494.599 211.999 493.62 209.319 490.944C206.624 488.254 205.676 485.142 205.959 482.213C206.233 479.385 207.632 476.909 209.319 475.225C210.33 474.215 211.969 474.215 212.981 475.225Z" fill="currentColor" fill-opacity="0.9"/></svg></button></div>
 <label title="Размер шрифта в Full HD"><svg viewBox="262 462 36 36" aria-hidden="true"><path d="M266.794 468.997C266.794 467.641 267.893 466.542 269.249 466.542H290.53C291.887 466.542 292.986 467.641 292.986 468.997C292.986 470.353 291.887 471.453 290.53 471.453H282.345V490.278C282.345 491.634 281.246 492.734 279.89 492.734C278.534 492.734 277.434 491.634 277.434 490.278V471.453H269.249C267.893 471.453 266.794 470.353 266.794 468.997Z" fill="currentColor" fill-opacity="0.9"/></svg><input id="size" aria-label="Размер шрифта" inputmode="numeric"><span class="unit">px</span></label>
@@ -405,7 +426,7 @@ header>.group:last-child{position:static;justify-self:end}
 </nav>
 <div id="scroll"><div id="timeline"><div id="rail"><div id="fill"></div></div><div id="tracks"></div></div></div>
 </main>
-<dialog></dialog><div id="toast" role="status" hidden></div>
+<div id="people"></div><dialog></dialog><div id="toast" role="status" hidden></div>
 <script type="application/json" id="savedProject">null</script>
 <script>/* mp4-muxer 5.2.2
 MIT License
@@ -2341,6 +2362,257 @@ const $=s=>document.querySelector(s),preview=$('.stage'),overlay=$('#headlines')
  rail=$('#rail'),tracks=$('#tracks'),timeline=$('#timeline'),dialog=$('dialog'),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),seconds=f=>(f/fps).toFixed(1),snap=f=>Math.round(f/3)*3
 canvas.width=1920;canvas.height=1080
 const clip=(a,b,text)=>({a,b,text}),embedded=JSON.parse($('#savedProject').textContent),key=embedded?'ozon-copy-'+embedded.id:'ozon-storyboard-v2';
+const guest=location.hash.startsWith('#share=')
+const cloudHost={ref:'zlvgjdxrwegworfsyvgf',api:'sb_publishable_9ejs35vCbZ7nAUvua5MY4A_VASQ6zdf'}
+const settingsKey='packshot-connect-1'
+const shareButton=$('#share'),statusLine=$('#syncState'),people=$('#people')
+let session=null,pressed=false,remotePointer={},clientId,cloudTimer
+const configOK=c=>c?.ref===cloudHost.ref&&c.api===cloudHost.api&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(c.token)
+const currentItem=()=>items.find(i=>i.id===currentId)
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)||canonical(a)===canonical(b)
+function canonical(o){
+ if(o===null||typeof o!=='object')return JSON.stringify(o)
+ if(Array.isArray(o))return '['+o.map(canonical).join(',')+']'
+ return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canonical(o[k])).join(',')+'}'
+}
+function blend(base,mine,theirs){
+ if(same(mine,base))return theirs
+ if(same(theirs,base)||same(mine,theirs))return mine
+ if(![base,mine,theirs].every(o=>o&&typeof o==='object'))throw Error('conflict')
+ if(base?.scenes&&mine?.scenes&&theirs?.scenes){
+  const timing=v=>v.scenes.map(scene=>scene.map(row=>row.map(c=>[c.a,c.b])))
+  if(!same(timing(mine),timing(base))&&!same(theirs.scenes,base.scenes)||!same(timing(theirs),timing(base))&&!same(mine.scenes,base.scenes))throw Error('conflict')
+ }
+ if(Array.isArray(base)){
+  if(![mine,theirs].every(a=>Array.isArray(a)&&a.length===base.length))throw Error('conflict')
+  return base.map((v,i)=>blend(v,mine[i],theirs[i]))
+ }
+ return Object.fromEntries([...new Set([...Object.keys(mine),...Object.keys(theirs)])].map(k=>[k,blend(base[k],mine[k],theirs[k])]))
+}
+function checkBoard(p){
+ if(!p||typeof p.name!=='string'||!Number.isFinite(p.end)||p.end<=0||p.end>1e6||!Number.isFinite(p.transition))throw Error()
+ for(const layer of [p,p.legal]){
+  if(!layer||!Number.isFinite(layer.size)||!Number.isFinite(layer.kern)||!Array.isArray(layer.scenes)||!layer.scenes.length)throw Error()
+  for(const s of layer.scenes){
+   if(!Array.isArray(s)||!s.length)throw Error()
+   for(const row of s)if(!Array.isArray(row)||!row.length||row.some(c=>!Number.isFinite(c.a)||!Number.isFinite(c.b)||c.a<0||c.b<=c.a||c.b>p.end||typeof c.text!=='string'))throw Error()
+  }
+ }
+ return p
+}
+async function rpc(c,op,extra={}){
+ if(!configOK(c))throw Error('config')
+ clientId??=crypto.randomUUID()
+ const res=await fetch('https://'+c.ref+'.supabase.co/rest/v1/rpc/packshot_sync',{
+  method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+  headers:{apikey:c.api,'Content-Type':'application/json'},
+  body:JSON.stringify({request:{token:c.token,op,client:clientId,...remotePointer,...extra}}),
+  signal:AbortSignal.timeout(12000)
+ })
+ if(!res.ok)throw Error('network')
+ const data=await res.json()
+ if(data.error)throw Error('denied')
+ if(data.data)checkBoard(data.data)
+ return data
+}
+function syncStatus(s){statusLine.textContent=s;statusLine.title=s}
+function connectBoard(){
+ clearTimeout(cloudTimer);session=null;people.replaceChildren();syncStatus('')
+ const item=currentItem()
+ let config=item?.cloud
+ if(guest){
+  const token=location.hash.slice(7).split('~').at(-1)
+  config={...cloudHost,token}
+ }
+ if(!config)return
+ session={item,config,rev:config.rev||0,base:config.base,role:guest?'loading':'owner'}
+ syncStatus('Подключение…');syncBoard(session)
+}
+function cloudChanged(){
+ if(!session||session.role==='view'||session.role==='loading'||session.halt)return
+ if(!same(project,session.base))syncStatus('Сохранение…')
+ if(!session.running){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncBoard(session),250)}
+}
+function applyBoard(s,p){
+ project=structuredClone(p);s.item.data=project;frame=Math.min(frame,project.end)
+ historyList=[];future=[];mode(false);refresh();renderList()
+ if(guest)$('#sharedTitle').textContent=project.name
+}
+function lockGuest(role){
+ if(!guest)return
+ document.body.classList.toggle('viewer',role!=='edit')
+ document.querySelector('main').inert=role==='loading'
+ $('#share').textContent=role==='edit'?'Редактирование':'Просмотр'
+ $('#share').disabled=true
+ for(const el of document.querySelectorAll('nav>label,nav>.group:not(#layers),.stage,#tracks,#undo,#trash'))el.inert=role!=='edit'
+}
+function resolveConflict(s,r){
+ s.halt=true;syncStatus('Конфликт правок')
+ const pick=useRemote=>{
+  if(session!==s)return
+  if(useRemote)applyBoard(s,r.data)
+  s.base=r.data;s.rev=r.rev;s.halt=false
+  rememberBase(s);syncBoard(s)
+ }
+ modal('Две версии проекта', [['Открыть версию коллеги',()=>pick(true)],['Заменить её моей версией',()=>pick(false),'danger']],
+ 'Вы одновременно изменили один фрагмент. Синхронизация приостановлена. Выберите, какую версию оставить.')
+ dialog.oncancel=e=>e.preventDefault()
+ dialog.addEventListener('close',()=>dialog.oncancel=null,{once:true})
+}
+function rememberBase(s){
+ if(!guest){s.config.rev=s.rev;s.config.base=s.base;save()}
+}
+async function syncBoard(s){
+ if(!s||s!==session||s.running||s.halt)return
+ if(document.hidden&&s.base&&same(s.base,project)){cloudTimer=setTimeout(()=>syncBoard(s),2500);return}
+ if(busy||pressed||dialog.open){cloudTimer=setTimeout(()=>syncBoard(s),450);return}
+ s.running=true
+ let delay=1000
+ try{
+  const local=JSON.parse(snapshot()),writing=s.base&&s.role!=='view'&&!same(local,s.base)
+  const r=await rpc(s.config,writing?'write':'read',{rev:s.rev,...(writing?{data:local}:{})})
+  if(s!==session)return
+  if(r.data){
+   const mine=JSON.parse(snapshot())
+   let result=r.data
+   if(s.base&&r.role!=='view'&&!same(mine,s.base)){
+    try{result=same(local,r.data)?mine:blend(s.base,mine,r.data)}
+    catch{
+     if(busy||dialog.open||pressed)return
+     resolveConflict(s,r);return
+    }
+   }
+   if(!same(result,mine)){
+    if(!same(result,r.data)&&!same(mine,s.base)){
+     try{checkBoard(result)}catch{resolveConflict(s,r);return}
+    }
+    if(busy||pressed||dialog.open)return
+    const field=document.activeElement
+    if(field.matches('textarea,input')&&s.base){
+     syncStatus('Новые правки · завершите ввод');return
+    }
+    applyBoard(s,checkBoard(result))
+   }
+   s.base=r.data;s.rev=r.rev;rememberBase(s)
+  }
+  s.role=r.role;lockGuest(s.role)
+  const peers=r.peers||[]
+  showPeople(peers)
+  syncStatus(!same(s.base,project)?'Сохранение…':peers.length?'В сети · '+(peers.length+1):s.role==='view'?'В сети':'Сохранено')
+  if(peers.length)delay=550
+ }catch(e){
+  if(s!==session)return
+  if(['denied','config'].includes(e.message)){
+   s.halt=true;syncStatus('Доступ закрыт')
+   if(guest){lockGuest('loading');modal('Ссылка недоступна',[['К своим проектам',home]],'Попросите владельца прислать новую ссылку.')}
+  }else{
+   delay=3500;syncStatus('Нет связи · повторяем')
+   if(guest&&!s.base)$('#sharedTitle').textContent='Нет связи с сервером. Повторяем…'
+  }
+ }finally{
+  s.running=false
+  if(s===session&&!s.halt)cloudTimer=setTimeout(()=>syncBoard(s),delay)
+ }
+}
+function home(){location.replace(location.href.split('#')[0]);location.reload()}
+function showPeople(peers){
+ people.replaceChildren()
+ for(const p of peers){
+  const el=p.area==='video'?preview:p.area===(legalMode?'legal':'text')?tracks:null
+  if(!el||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue
+  let r=el.getBoundingClientRect(),x=r.left+p.x*r.width,y=r.top+p.y*r.height
+  if(el===tracks&&y<$('#scroll').getBoundingClientRect().top)continue
+  const mark=document.createElement('i')
+  mark.style.left=x+'px';mark.style.top=y+'px';mark.style.color='hsl('+(parseInt(p.id.slice(0,4),16)%360)+' 95% 67%)'
+  people.append(mark)
+ }
+}
+document.addEventListener('pointermove',e=>{
+ if(!session)return
+ remotePointer={}
+ const el=e.target.closest('.stage,#tracks')
+ if(!el)return
+ const r=el.getBoundingClientRect()
+ remotePointer={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,area:el===preview?'video':legalMode?'legal':'text'}
+})
+document.addEventListener('pointerdown',()=>pressed=true,true)
+for(const ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,()=>pressed=false,true)
+window.addEventListener('beforeunload',e=>{
+ if(session?.base&&session.role!=='view'&&!same(project,session.base)){e.preventDefault();e.returnValue=true}
+})
+function shareSettings(){
+ modal('Код создателя', [['Продолжить',()=>{
+  const config={...cloudHost,token:field.value.trim()}
+  if(!configOK(config)){shareSettings();dialog.querySelector('p').textContent='Проверьте код из Supabase и попробуйте ещё раз.';return}
+  try{localStorage.setItem(settingsKey,JSON.stringify(config));sharePanel()}catch{note('Нет доступа к хранилищу')}
+ }],['Отмена']], 'Для создания ссылок введите код один раз в этом браузере. Для открытия готовой ссылки код не нужен.')
+ const field=document.createElement('input')
+ field.type='password';field.autocomplete='off';field.placeholder='Код создателя';field.className='cloudInput'
+ field.setAttribute('aria-label',field.placeholder)
+ const btn=dialog.querySelector('button')
+ btn.classList.add('primary');btn.before(field);field.focus()
+ field.onkeydown=e=>{if(e.key==='Enter')btn.click()}
+}
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);note('Скопировано')}
+ catch{
+  modal('Скопируйте вручную',[['Закрыть']])
+  const field=document.createElement('textarea');field.value=value;field.readOnly=true
+  dialog.querySelector('button').before(field);field.select()
+ }
+}
+function sharePanel(){
+ if(guest||busy)return
+ if(location.protocol!=='https:'&&location.hostname!=='localhost'){
+  modal('Откройте редактор по HTTPS',[['Открыть сайт',()=>window.open('https://dipirrol.github.io/packshots/','_blank','noopener')],['Закрыть']],
+  'Создавать общие ссылки можно на сайте. Проекты из локального файла останутся в этом браузере.')
+  return
+ }
+ let config
+ const item=currentItem()
+ try{config=JSON.parse(localStorage.getItem(settingsKey))}catch{}
+ if(!item.cloud&&!configOK(config))return shareSettings()
+ const buttons=[['Скопировать ссылку',async()=>{
+  const role=select.value
+  try{
+   const local=JSON.parse(snapshot())
+   document.querySelector('main').inert=true;note('Создаём ссылку…')
+   const r=await rpc(item.cloud||config,item.cloud?'read':'create',item.cloud?{}:{data:local})
+   if(!item.cloud){
+    item.cloud={ref:config.ref,api:config.api,token:r.manager,base:r.data,rev:r.rev}
+    if(!save()){delete item.cloud;await rpc({...config,token:r.manager},'remove');return}
+    connectBoard()
+   }
+   const link=location.origin+location.pathname+'#share='+r[role]
+   await copyText(link)
+  }catch(e){if(e.message==='denied'&&!item.cloud){localStorage.removeItem(settingsKey);shareSettings();dialog.querySelector('p').textContent='Сервер не принял код. Введите код создателя ещё раз.'}else note('Не удалось создать ссылку. Проверьте подключение к Supabase.')}finally{document.querySelector('main').inert=false}
+ }]]
+ if(item.cloud)buttons.push(['Отключить обе ссылки',()=>disconnect(item),'danger'])
+ else buttons.push(['Изменить код создателя',shareSettings])
+ buttons.push(['Отмена'])
+ modal('Поделиться',buttons,item.cloud?'Доступ получит любой, кому передадут эту ссылку.':'При создании ссылки этот проект сохранится в Supabase. Доступ получит любой, кому передадут ссылку.')
+ const select=document.createElement('select');select.className='cloudInput';select.setAttribute('aria-label','Права по ссылке')
+ select.add(new Option('Может просматривать','view'));select.add(new Option('Может редактировать','edit'))
+ dialog.querySelector('button').before(select);dialog.querySelector('button').classList.add('primary')
+}
+function disconnect(item,after){
+ modal('Отключить ссылки?', [['Отмена'],['Отключить',async()=>{
+  try{
+   await rpc(item.cloud,'remove')
+  }catch(e){if(e.message!=='denied'){note('Не удалось отключить ссылки');return}}
+  delete item.cloud;save();connectBoard()
+  if(after)after();else note('Ссылки отключены. Проект сохранён в браузере.')
+ },'danger']], 'Облачная копия удалится. Ссылки на просмотр и редактирование перестанут работать.')
+}
+function pending(){
+ if(session?.base&&session.role!=='view'&&!same(project,session.base)){
+  note('Дождитесь сохранения общих изменений');return true
+ }
+ return false
+}
+shareButton.onclick=sharePanel
+window.addEventListener('hashchange',()=>location.reload())
+
 const dbKey=key+'-projects',list=$('#savedList'),limit=15
 let items=[],currentId,storageError=false,lastStore
 function makeItem(data){return {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),data}}
@@ -2379,6 +2651,7 @@ function restoreProjects(){
  currentId=selected.id;project=selected.data
 }
 function save(){
+ cloudChanged();if(guest)return false
  const item=items.find(i=>i.id===currentId)
  if(item)item.data=project
  const time=list.querySelector('.current small')
@@ -2410,19 +2683,23 @@ function save(){
  }catch{note('Изменения не сохранены. Проверьте хранилище браузера.');return false}
 }
 function openProject(item){
+ if(guest||pending())return
  document.activeElement.blur();pause();mode(false)
  currentId=item.id;project=item.data;frame=0;legalMode=false;historyList=[];future=[]
  refresh();renderList();$('#scroll').scrollLeft=0
- list.classList.remove('expanded');save()
+ list.classList.remove('expanded');connectBoard();save()
  list.querySelector('.current')?.scrollIntoView({block:'nearest'})
 }
 $('#addProject').onclick=()=>{
+ if(guest||pending())return
  document.activeElement.blur()
  if(items.filter(i=>!i.example).length>=limit)return note('Чтобы создать проект, удалите один из сохранённых')
  const item=makeItem(emptyProject(items))
  items.unshift(item);openProject(item)
 }
 function removeProject(item){
+ if(guest||pending())return
+ if(item.cloud)return disconnect(item,()=>removeProject(item))
  pause()
  modal('Удалить «'+item.data.name+'»?',[
   ['Удалить',()=>{
@@ -2454,9 +2731,10 @@ function renderList(){
    if(item.id!==currentId)openProject(item)
    else list.classList.remove('expanded')
   }
-  edit.className='rename'
+  edit.disabled=!!item.cloud&&item.id!==currentId;edit.className='rename'
   edit.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></svg>'
   edit.onclick=open.ondblclick=()=>{
+   if(edit.disabled)return
    const input=document.createElement('input')
    input.className='renameInput';input.maxLength=100;input.value=item.data.name
    input.setAttribute('aria-label','Название проекта')
@@ -2490,8 +2768,8 @@ function newProject(){
 }
 let suspended=null,project=newProject()
 let frame=0,cutting=false,playing=false,clock,raf,historyList=[],future=[],timer,boxes=[],busy=false
-if(embedded){project=embedded.project;frame=embedded.frame}
-try{let saved=localStorage.getItem(key)
+if(!guest&&embedded){project=embedded.project;frame=embedded.frame}
+if(!guest)try{let saved=localStorage.getItem(key)
  if(saved){project=JSON.parse(saved)
  if(project.returnTo){suspended={...project.returnTo,historyList:[],future:[],persist:true};delete project.returnTo}
  frame=project.end*.5}
@@ -2527,7 +2805,14 @@ function isBlankReset(p){
 }
 if(!embedded&&!suspended&&!project.draft&&!project.sourceId&&(isPriorDemo(project)||isBlankReset(project))){project={...newProject(),name:project.name};frame=0}
 
-restoreProjects();frame=0
+if(!guest)restoreProjects()
+else{
+ document.body.classList.add('shared')
+ project=emptyProject([]);items=[makeItem(project)];currentId=items[0].id
+ $('#sharedTitle').textContent='Подключение…'
+ lockGuest('loading')
+}
+frame=0
 function change(fn){pause();let before=snapshot();fn();record(before);refresh()}
 function undo(redo=false){pause();let from=redo?future:historyList,to=redo?historyList:future;if(!from.length)return note('История пуста');to.push(snapshot());project={...JSON.parse(from.pop()),name:project.name};save();refresh()}
 let joining=false,hoverClip=null,pair=null
@@ -2856,6 +3141,7 @@ function drag(e,move,finish){e.preventDefault();pause();let el=e.currentTarget;e
 rail.onpointerdown=e=>{if(e.target.closest('.dot'))return;document.activeElement.blur();drag(e,x=>seek(at(x)));seek(at(e))}
 const boundaries=()=>[...new Set(clips().flatMap(c=>[c.a,c.b]))].sort((a,b)=>a-b)
 function moveBoundary(e,n){
+ if(guest&&session?.role!=='edit')return
  document.activeElement.blur()
  e.stopPropagation();let points=boundaries(),index=points.indexOf(n),low=index?points[index-1]+3:0,high=points[index+1]?points[index+1]-3:project.end,before=snapshot()
  clearHover();let targets=clips().flatMap(c=>['a','b'].filter(k=>c[k]===n).map(k=>[c,k]))
@@ -3065,7 +3351,7 @@ $('#cursor').onclick=()=>mode(false);$('#cut').onclick=()=>mode(!cutting);$('#jo
 $('#undo').onclick=()=>undo()
 function resetEditor(){
  try{
-  for(const k of ['ozon-storyboard-v1','ozon-storyboard-archive-v1',key,dbKey])localStorage.removeItem(k)
+  for(const k of [settingsKey,'ozon-storyboard-v1','ozon-storyboard-archive-v1',key,dbKey])localStorage.removeItem(k)
  }catch{
   note('Не удалось завершить сброс. Проверьте доступ к хранилищу браузера.')
   return
@@ -3075,6 +3361,7 @@ function resetEditor(){
 $('#trash').onclick=e=>{
  pause()
  if(e.shiftKey){
+  if(guest||items.some(i=>i.cloud))return note('Перед сбросом отключите ссылки в общих проектах')
   modal('Сбросить редактор?', [['Отмена'],['Сбросить всё',resetEditor,'danger']],
    'Все проекты и черновики этого редактора в текущем браузере будут удалены без возможности восстановления. Останется только исходный «Ролик-пример».')
   return
@@ -3150,6 +3437,7 @@ for(let el of document.querySelectorAll('nav input')){
 }
 document.onkeydown=e=>{
  if(dialog.open||busy)return
+ if(guest&&session?.role!=='edit'&&!['Space','ArrowLeft','ArrowRight','KeyF'].includes(e.code))return
  if(e.key==='Escape'){document.activeElement.blur();mode(false);return}
  if((e.metaKey||e.ctrlKey)&&e.code==='KeyS'){e.preventDefault();document.activeElement.blur();if(save())note('Сохранено в браузере');return}
  if(e.target.matches('input,textarea,select'))return
@@ -3168,7 +3456,7 @@ document.onkeydown=e=>{
 }
 const fontReady=()=>Promise.all([project.weight,300,500].map(w=>document.fonts.load(w+' 150px Eesti','Платите').then(a=>{if(!a.length)throw Error('font')})))
 fontReady().then(()=>{cache=new WeakMap();lastLayout=null;seek(frame)}).catch(()=>note('GT Eesti не загрузился.'))
-refresh();renderList();save()
+refresh();renderList();save();connectBoard()
 list.querySelector('.current')?.scrollIntoView({block:'nearest'})
 new ResizeObserver(()=>{layout();if(!busy)seek(frame)}).observe($('header'))
 const wait=()=>new Promise(resolve=>setTimeout(resolve,0))
